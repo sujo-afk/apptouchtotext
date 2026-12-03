@@ -1,4 +1,4 @@
-const CACHE_NAME = 'touch-to-text-v1';
+const CACHE_NAME = 'touch-to-text-v2';
 const APP_SHELL = [
   './',
   './index.html',
