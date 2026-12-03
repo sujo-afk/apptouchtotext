@@ -195,18 +195,6 @@
 </head>
 <body>
   <div class="page">
-    <header class="header">
-      <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
-        </div>
-        <div>
-          <h1>Touch-to-Text</h1>
-          <p class="tagline">Escribe, dicta y convierte texto en tu celular.</p>
-        </div>
-      </div>
-    </header>
-
     <main>
       <section class="view active" id="view-welcome">
         <div class="auth-wrap">
@@ -216,7 +204,7 @@
             <p class="lead" style="margin-bottom:18px;">Convierte escritura a mano y voz en texto digital. Prototipo instalable para movil.</p>
             <div class="empty-state" style="text-align:left;margin-bottom:18px;">
               <strong style="display:block;color:var(--text);margin-bottom:8px;">Aviso rapido</strong>
-              <div class="small">Reconocimiento de trazos usa un servicio gratuito en linea. Cuentas, verificacion y planes son demostrativos y locales en este dispositivo.</div>
+              <div class="small">Reconocimiento de trazos usa un servicio gratuito en linea. Cuentas y verificacion son simuladas y locales en este dispositivo.</div>
             </div>
             <button class="action primary" id="welcomeContinueBtn" type="button" style="width:100%;">Continuar</button>
           </div>
@@ -282,16 +270,15 @@
         </div>
         <div class="home-grid">
           <div class="card">
-            <div class="card-header"><div class="card-title"><span class="step">1</span><h2>Empezar</h2></div></div>
+            <div class="card-header"><div class="card-title"><h2>Empezar</h2></div></div>
             <p class="small" style="margin:0 0 14px;">Convierte tu escritura o usa el dictado desde el lienzo.</p>
             <div class="toolbar" style="margin-top:0;">
               <button class="primary action" id="startWriteBtn" type="button" style="flex:1 1 100%;">Nueva escritura</button>
               <button class="secondary action" id="homeDictateBtn" type="button" style="flex:1 1 100%;">Dictar texto</button>
             </div>
-            <div class="small" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft);">Consejo: despues de convertir, el resultado se guarda en tu historial local.</div>
           </div>
           <div class="card">
-            <div class="card-header"><div class="card-title"><span class="step">2</span><h2>Actividad reciente</h2></div><button class="link-btn" id="homeHistoryBtn" type="button">Ver todo</button></div>
+            <div class="card-header"><div class="card-title"><h2>Actividad reciente</h2></div><button class="link-btn" id="homeHistoryBtn" type="button">Ver todo</button></div>
             <div class="recent-list" id="homeRecentList"></div>
           </div>
         </div>
@@ -300,7 +287,7 @@
       <section class="view" id="view-write">
         <div class="card">
           <div class="card-header">
-            <div class="card-title"><span class="step">2</span><h2>Escribe en el lienzo</h2></div>
+            <div class="card-title"><h2>Escribe en el lienzo</h2></div>
             <div class="muted" id="strokeMeta">0 trazos</div>
           </div>
           <div class="controls">
@@ -318,14 +305,14 @@
             <button class="danger action" id="clearBtn" type="button">Limpiar</button>
             <button class="secondary action mic-btn" id="micBtn" aria-label="Dictar por voz" type="button">Dictar</button>
           </div>
-          <div class="status" id="status">Listo. Escribe y pulsa "Convertir a texto".</div>
+          <div class="status" id="status"></div>
         </div>
       </section>
 
       <section class="view" id="view-result">
         <div class="result-layout">
           <div class="card">
-            <div class="card-header"><div class="card-title"><span class="step">3</span><h2>Texto reconocido</h2></div></div>
+            <div class="card-header"><div class="card-title"><h2>Texto reconocido</h2></div></div>
             <p class="muted" style="margin:0 0 14px;">Puedes editar el resultado antes de copiarlo o leerlo en voz alta.</p>
             <textarea id="output" placeholder="El texto reconocido aparecera aqui..." aria-label="Texto reconocido"></textarea>
             <div class="meta"><span id="latencyMeta">Latencia: —</span><span id="confidenceMeta">Sugerencias: —</span></div>
@@ -333,20 +320,20 @@
               <button class="secondary action" id="copyBtn" type="button">Copiar</button>
               <button class="secondary action" id="speakBtn" type="button">Leer en voz alta</button>
               <button class="secondary action" id="clearTextBtn" type="button">Borrar texto</button>
+              <button class="primary action" id="newWritingBtn" type="button">Nueva escritura</button>
             </div>
             <div class="status" id="assistStatus"></div>
           </div>
           <div class="side-panel">
             <div class="card mini-card"><h3>Sugerencias</h3><p>Alternativas del reconocimiento y correcciones del diccionario.</p><div class="small suggestion" id="suggestion"></div></div>
-            <div class="card mini-card"><h3>Acciones</h3><p>Continua editando o vuelve al lienzo para una nueva escritura.</p><div class="toolbar"><button class="primary action" id="newWritingBtn" type="button">Nueva escritura</button><button class="secondary action" id="goDictBtn" type="button">Ir a cuenta</button></div></div>
           </div>
         </div>
       </section>
 
       <section class="view" id="view-history">
         <div class="card">
-          <div class="card-header"><div class="card-title"><span class="step">4</span><h2>Historial</h2></div><button class="danger action" id="clearHistoryBtn" type="button">Vaciar historial</button></div>
-          <p class="small" style="margin:0 0 14px;">Conversiones guardadas localmente en este dispositivo (miniatura, texto, idioma y fecha).</p>
+          <div class="card-header"><div class="card-title"><h2>Historial</h2></div><button class="danger action" id="clearHistoryBtn" type="button">Vaciar historial</button></div>
+          <p class="small" style="margin:0 0 14px;">Conversiones guardadas localmente en este dispositivo.</p>
           <div class="history-list" id="historyList"></div>
         </div>
       </section>
@@ -354,7 +341,7 @@
       <section class="view" id="view-account">
         <div class="account-grid">
           <div class="card">
-            <div class="card-header"><div class="card-title"><span class="step">5</span><h2>Cuenta</h2></div></div>
+            <div class="card-header"><div class="card-title"><h2>Cuenta</h2></div></div>
             <div class="setting-row"><div><strong>Correo</strong><div class="small" id="accountEmail">-</div></div></div>
             <div class="setting-row"><div><strong>Plan actual</strong><div class="small" id="accountPlan">Basico</div></div><button class="secondary action" id="goPlansBtn" type="button">Ver planes</button></div>
             <div class="setting-row"><div><strong>Apariencia</strong><div class="small">Elige modo claro u oscuro.</div></div><select id="themeSelect" aria-label="Apariencia" style="width:auto;min-width:140px;"><option value="light">Claro</option><option value="dark">Oscuro</option></select></div>
@@ -373,8 +360,8 @@
 
       <section class="view" id="view-plans">
         <div class="card">
-          <div class="card-header"><div class="card-title"><span class="step">6</span><h2>Planes</h2></div></div>
-          <p class="small" style="margin:0 0 16px;">Planes demostrativos. No se realiza cobro ni se limita el uso en este prototipo.</p>
+          <div class="card-header"><div class="card-title"><h2>Planes</h2></div></div>
+          <p class="small" style="margin:0 0 16px;">Elige el plan que prefieras.</p>
           <div class="plans-grid" id="plansGrid"></div>
         </div>
       </section>
@@ -460,7 +447,6 @@
       const homeDictateBtn = document.getElementById('homeDictateBtn');
       const homeHistoryBtn = document.getElementById('homeHistoryBtn');
       const newWritingBtn = document.getElementById('newWritingBtn');
-      const goDictBtn = document.getElementById('goDictBtn');
       const micOverlay = document.getElementById('micOverlay');
       const micStopBtn = document.getElementById('micStopBtn');
       const micLiveText = document.getElementById('micLiveText');
@@ -1111,9 +1097,9 @@
       function renderPlans() {
         const settings = getSettings();
         const plans = [
-          {id:'Basico', price:'Gratis', desc:'Hasta 10 escrituras/dia en la version demo.', note:'Ilimitado en este prototipo.'},
-          {id:'Pro', price:'$4.99/mes', desc:'500 escrituras/dia y soporte prioritario.', note:'Demostrativo, sin cobro real.'},
-          {id:'Educativo', price:'$9.99/mes', desc:'Uso academico con herramientas adicionales.', note:'Demostrativo, sin cobro real.'}
+          {id:'Basico', price:'Gratis', desc:'Hasta 10 escrituras por dia.'},
+          {id:'Pro', price:'$4.99/mes', desc:'Hasta 500 escrituras por dia.'},
+          {id:'Educativo', price:'Gratis', desc:'Uso academico.'}
         ];
         plansGrid.innerHTML = '';
         plans.forEach(p => {
@@ -1123,7 +1109,6 @@
           card.innerHTML = `
             <div class="plan-head"><h3>${p.id}</h3><span class="plan-price">${p.price}</span></div>
             <p>${p.desc}</p>
-            <p class="plan-note">${p.note}</p>
             <button type="button" class="action ${active ? 'primary' : 'secondary'} plan-select" data-plan="${p.id}">${active ? 'Plan actual' : 'Seleccionar plan'}</button>
           `;
           plansGrid.appendChild(card);
@@ -1134,7 +1119,7 @@
             settings.plan = btn.dataset.plan;
             setSettings(settings);
             renderPlans(); renderHome(); renderAccount();
-            setAssistStatus('Plan seleccionado: ' + settings.plan + ' (demostrativo).', 'ok');
+            setAssistStatus('Plan seleccionado: ' + settings.plan + '.', 'ok');
           });
         });
       }
@@ -1276,7 +1261,6 @@
 
       navBtns.forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.view)));
       newWritingBtn.addEventListener('click', () => showView('write'));
-      goDictBtn.addEventListener('click', () => showView('account'));
       startWriteBtn.addEventListener('click', () => showView('write'));
       homeDictateBtn.addEventListener('click', () => { showView('write'); setTimeout(() => { if (!micBtn.disabled) micBtn.click(); }, 220); });
       homeHistoryBtn.addEventListener('click', () => showView('history'));
